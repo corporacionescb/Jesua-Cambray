@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#0b1120">
+    <title>Cuentas y accesos — Corporaciones CB</title>
+    <link rel="stylesheet" href="../assets/css/style.css">
+    <script src="../assets/js/cuentas.js" defer></script>
+  </head>
+  <body class="accounts-page">
+    <header class="site-header">
+      <div class="header-content accounts-header">
+        <h1>Cuentas y accesos — Corporaciones CB</h1>
+        <a class="accounts-back" href="./index.html">Volver al panel</a>
+      </div>
+    </header>
+
+    <main class="accounts-main">
+      <p class="accounts-warning" role="note">⚠️ Página solo para localhost. Las keys se guardan en el backend (MongoDB), nunca en el HTML.</p>
+
+      <div class="accounts-toolbar">
+        <label class="accounts-search" for="account-search">
+          Buscar por nombre o servicio
+          <input id="account-search" type="search" placeholder="Ej.: GitHub, Railway, YouTube">
+        </label>
+        <div class="accounts-actions">
+          <button class="accounts-button" id="export-accounts" type="button">Exportar JSON</button>
+          <button class="accounts-button" id="choose-import" type="button">Importar JSON</button>
+          <input id="import-accounts" type="file" accept="application/json,.json" hidden>
+        </div>
+      </div>
+
+      <p id="accounts-message" class="accounts-message" role="status" aria-live="polite"></p>
+      <div id="account-groups" class="account-groups"></div>
+      <p id="accounts-empty" class="accounts-empty" hidden>No hay cuentas que coincidan con la búsqueda.</p>
+
+      <section class="accounts-form-section" aria-labelledby="add-account-title">
+        <h2 id="add-account-title">Añadir cuenta personalizada</h2>
+        <form id="add-account-form" class="accounts-form">
+          <label class="account-field">
+            Nombre
+            <input name="name" type="text" maxlength="100" required>
+          </label>
+          <label class="account-field">
+            Categoría
+            <select name="category" required>
+              <option value="Infraestructura">Infraestructura</option>
+              <option value="Streaming">Streaming</option>
+              <option value="Grabación/edición">Grabación/edición</option>
+              <option value="Consola">Consola</option>
+              <option value="Dominio/otros" selected>Dominio/otros</option>
+            </select>
+          </label>
+          <label class="account-field">
+            URL oficial
+            <input name="url" type="url" placeholder="https://ejemplo.com" maxlength="2048" required>
+          </label>
+          <label class="account-field">
+            Usuario o correo
+            <input name="username" type="text" maxlength="200" autocomplete="off">
+          </label>
+          <label class="account-field">
+            Nota
+            <textarea name="note" rows="3" maxlength="1000" placeholder="No incluyas contraseñas ni claves"></textarea>
+          </label>
+          <button class="accounts-button" type="submit">Añadir cuenta</button>
+        </form>
+      </section>
+    </main>
+  </body>
+</html>

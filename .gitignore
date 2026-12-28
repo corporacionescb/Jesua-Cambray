@@ -1,0 +1,4 @@
+node_modules
+.env
+streaming/grabaciones/*
+!streaming/grabaciones/.gitkeep

@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#10151f">
+    <title>Panel de streaming | Corporaciones CB</title>
+    <link rel="stylesheet" href="../assets/css/streaming.css">
+    <script src="../assets/js/panel.js" defer></script>
+  </head>
+  <body>
+    <header class="channel-header">
+      <div class="header-content">
+        <a class="channel-name" href="../index.html">Corporaciones CB</a>
+        <span class="panel-label">Panel de creador</span>
+      </div>
+    </header>
+
+    <main class="panel-layout">
+      <div class="panel-heading">
+        <p class="eyebrow">Administración</p>
+        <h1>Panel de streaming</h1>
+        <p class="panel-intro">Control del canal y sus destinos de transmisión.</p>
+      </div>
+
+      <div class="panel-grid">
+        <section class="panel-card" aria-labelledby="status-title">
+          <h2 id="status-title">Estado</h2>
+          <dl class="status-details">
+            <div class="status-item">
+              <dt>Transmisión</dt>
+              <dd><span id="stream-status" class="stream-status" aria-label="Estado de la transmisión: sin conexión" aria-live="polite">⚫ SIN CONEXIÓN</span></dd>
+            </div>
+            <div class="status-item">
+              <dt>Espectadores</dt>
+              <dd id="viewer-count">PENDIENTE</dd>
+            </div>
+          </dl>
+          <p class="copy-status" id="status-message" role="status" aria-live="polite"></p>
+        </section>
+
+        <section class="panel-card" aria-labelledby="stream-key-title">
+          <h2 id="stream-key-title">Clave de transmisión</h2>
+          <label class="field-label" for="stream-key">Clave de transmisión</label>
+          <div class="stream-key-control">
+            <input id="stream-key" name="stream-key" type="password"
+              placeholder="PENDIENTE" autocomplete="new-password">
+            <button class="copy-button" id="copy-stream-key" type="button">Copiar</button>
+            <button class="copy-button" id="save-stream-key" type="button">Guardar key</button>
+          </div>
+          <p class="copy-status" id="copy-status" role="status" aria-live="polite"></p>
+          <p class="copy-status" id="save-key-status" role="status" aria-live="polite"></p>
+        </section>
+
+        <section class="panel-card" aria-labelledby="destinations-title">
+          <h2 id="destinations-title">Destinos</h2>
+          <fieldset class="destination-list">
+            <legend>Plataformas de transmisión</legend>
+            <label class="destination-option">
+              <input type="checkbox" name="destination-owncast">
+              <span>Owncast <span class="destination-description">(sitio propio)</span></span>
+            </label>
+            <label class="destination-option">
+              <input type="checkbox" name="destination-youtube">
+              <span>YouTube</span>
+            </label>
+            <label class="destination-option">
+              <input type="checkbox" name="destination-twitch">
+              <span>Twitch</span>
+            </label>
+          </fieldset>
+          <p class="copy-status" id="destination-message" role="status" aria-live="polite"></p>
+        </section>
+
+        <section class="panel-card" aria-labelledby="recordings-title">
+          <h2 id="recordings-title">Grabaciones</h2>
+          <p class="recordings-empty">Sin grabaciones</p>
+        </section>
+      </div>
+
+      <a class="home-link" href="../index.html">Volver al inicio</a>
+    </main>
+  </body>
+</html>

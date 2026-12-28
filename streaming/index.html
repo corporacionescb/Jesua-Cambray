@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#10151f">
+    <title>Streaming | Corporaciones CB</title>
+    <link rel="stylesheet" href="../assets/css/streaming.css">
+    <script src="../assets/js/streaming.js" defer></script>
+  </head>
+  <body>
+    <header class="channel-header">
+      <div class="header-content">
+        <a class="channel-name" href="../index.html">Corporaciones CB</a>
+        <span id="stream-status" class="stream-status" aria-label="Estado de la transmisión: sin conexión" aria-live="polite">
+          ⚫ OFFLINE
+        </span>
+      </div>
+    </header>
+
+    <main class="stream-layout">
+      <section class="broadcast" aria-labelledby="broadcast-title">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Canal oficial</p>
+            <h1 id="broadcast-title">Streaming en vivo</h1>
+          </div>
+        </div>
+        <p id="viewer-count" class="viewer-count" aria-live="polite" hidden></p>
+
+        <div id="player" class="player player-embed" aria-label="Reproductor de transmisión">
+          <!-- Cambia TU-DOMINIO aquí si Owncast se migra a otro dominio. -->
+          <iframe
+            src="https://TU-DOMINIO/embed/video"
+            title="Transmisión en vivo de Corporaciones CB"
+            allow="autoplay; fullscreen; picture-in-picture"
+            allowfullscreen
+          ></iframe>
+        </div>
+      </section>
+
+      <section class="chat" aria-labelledby="chat-title">
+        <h2 id="chat-title">Chat en vivo</h2>
+        <div class="chat-placeholder" aria-live="polite">
+          <p>El chat estará disponible cuando haya una transmisión activa.</p>
+        </div>
+      </section>
+
+      <a class="home-link" href="../index.html">Volver al inicio</a>
+    </main>
+  </body>
+</html>
