@@ -16,28 +16,39 @@ async function getStreamKey() {
   } else if (process.env.STREAM_KEY) {
     streamKeyCache = process.env.STREAM_KEY;
   } else {
-    throw new Error('MongoDB no conectado');
+    streamKeyCache = '';
   }
   if (streamKeyCache) process.env.STREAM_KEY = streamKeyCache;
   return streamKeyCache;
 }
 
 router.get('/status', async (req, res) => {
+  const url = `${process.env.OWNCAST_URL}/api/status`;
+  const controller = new AbortController();
+  const timeout = setTimeout(() => controller.abort(), 5000);
+
+  let data = null;
   try {
-    const streamKey = await getStreamKey();
-    res.json({
-      // TODO: consultar Owncast real.
-      online: false,
-      viewers: 0,
-      hasKey: Boolean(streamKey),
-      streamKeyMasked: streamKey
-        ? (streamKey.length > 4 ? streamKey.slice(-4) : '••••')
-        : null,
-    });
-  } catch (error) {
-    console.error('Error al consultar la configuración de streaming:', error.name);
-    res.status(503).json({ message: 'No se pudo consultar la configuración de streaming' });
+    const r = await fetch(url, { signal: controller.signal });
+    if (r.ok) data = await r.json();
+    else console.warn('[stream] Owncast HTTP', r.status);
+  } catch (e) {
+    console.warn('[stream] Owncast error:', e.message);
+  } finally {
+    clearTimeout(timeout);
   }
+
+  const key = process.env.STREAM_KEY || '';
+  return res.json({
+    online: !!(data && data.online),
+    viewers: (data && data.viewerCount) || 0,
+    version: (data && data.versionNumber) || null,
+    hasKey: !!key,
+    streamKeyMasked: key ? '••••' + key.slice(-4) : null,
+    embedUrl: `${process.env.OWNCAST_URL}/embed/video`,
+    rtmpUrl: process.env.RTMP_URL || null,
+    error: data ? undefined : 'owncast_unreachable'
+  });
 });
 
 router.post('/key', requireAdmin, async (req, res) => {

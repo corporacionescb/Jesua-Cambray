@@ -1,5 +1,6 @@
 const statusBadge = document.querySelector("#stream-status");
 const viewerCount = document.querySelector("#viewer-count");
+const player = document.querySelector("#owncast-player");
 
 async function updateStreamStatus() {
   try {
@@ -10,6 +11,10 @@ async function updateStreamStatus() {
 
     const status = await response.json();
     const isOnline = status.online === true;
+
+    if (typeof status.embedUrl === "string" && player.src !== status.embedUrl) {
+      player.src = status.embedUrl;
+    }
 
     statusBadge.textContent = isOnline ? "🔴 EN VIVO" : "⚫ OFFLINE";
     statusBadge.setAttribute(
