@@ -1,6 +1,18 @@
 (() => {
   const STORAGE_KEY = "corporaciones-cb-cuentas-accesos-v1";
   const CATEGORIES = ["Infraestructura", "Streaming", "Grabación/edición", "Consola", "Dominio/otros"];
+  const SERVICIOS_OBLIGATORIOS = [
+    "GitHub",
+    "Railway",
+    "MongoDB Atlas",
+    "Owncast",
+    "YouTube Studio",
+    "Twitch",
+    "OBS Studio",
+    "OpenCut",
+    "OpenShot",
+    "PlayStation",
+  ];
   const STATUS_OPTIONS = [
     { value: "configured", label: "✅ Configurada", className: "account-status-configured" },
     { value: "pending", label: "⏳ Pendiente", className: "account-status-pending" },
@@ -36,13 +48,40 @@
   const search = document.querySelector("#account-search");
   const message = document.querySelector("#accounts-message");
   const emptyMessage = document.querySelector("#accounts-empty");
+  const accountsLoginNotice = document.querySelector("#accounts-login-notice");
+  const requiredSummary = document.querySelector("#required-services-summary");
+  const requiredList = document.querySelector("#required-services-list");
   const form = document.querySelector("#add-account-form");
   const importInput = document.querySelector("#import-accounts");
   let accounts = [];
+  let serviciosRegistrados = new Set();
 
   function notify(text, isError = false) {
     message.textContent = text;
     message.classList.toggle("is-error", isError);
+  }
+
+  async function accountsApiFetch(url, options = {}) {
+    const token = localStorage.getItem("token");
+    if (!token) {
+      accountsLoginNotice.hidden = false;
+      throw new Error("Sesión requerida");
+    }
+
+    const response = await fetch(url, {
+      ...options,
+      headers: {
+        ...(options.headers || {}),
+        Authorization: `Bearer ${token}`,
+      },
+    });
+    if (response.status === 401) {
+      localStorage.removeItem("token");
+      localStorage.removeItem("user");
+      accountsLoginNotice.hidden = false;
+      window.location.assign("./login.html");
+    }
+    return response;
   }
 
   function makeId() {
@@ -271,7 +310,7 @@
       saveFeedback.classList.remove("is-error");
       saveFeedback.textContent = "Guardando...";
       try {
-        const response = await fetch("/api/cuentas", {
+        const response = await accountsApiFetch("/api/cuentas", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({
@@ -288,6 +327,8 @@
           account.hasKey = true;
           account.keyMasked = key.length > 4 ? key.slice(-4) : "";
         }
+        serviciosRegistrados.add(account.name.trim());
+        renderRequiredServices();
         keyInput.value = "";
         keyInput.placeholder = account.hasKey
           ? account.keyMasked ? `••••${account.keyMasked}` : "Clave guardada"
@@ -352,9 +393,47 @@
     emptyMessage.hidden = visibleCount > 0;
   }
 
+  function renderRequiredServices() {
+    const registeredNames = new Set(
+      [...serviciosRegistrados].map((name) => name.trim().toLocaleLowerCase()),
+    );
+    const missing = SERVICIOS_OBLIGATORIOS.filter(
+      (service) => !registeredNames.has(service.toLocaleLowerCase()),
+    );
+
+    requiredSummary.textContent =
+      `${SERVICIOS_OBLIGATORIOS.length - missing.length} de ${SERVICIOS_OBLIGATORIOS.length} registradas`;
+    requiredList.replaceChildren();
+
+    if (missing.length === 0) {
+      const item = document.createElement("li");
+      item.textContent = "Todas las cuentas obligatorias están registradas.";
+      requiredList.append(item);
+      return;
+    }
+
+    missing.forEach((service) => {
+      const item = document.createElement("li");
+      const name = document.createElement("span");
+      name.textContent = service;
+      const registerButton = document.createElement("button");
+      registerButton.className = "accounts-button";
+      registerButton.type = "button";
+      registerButton.textContent = "Registrar";
+      registerButton.addEventListener("click", () => {
+        const nameInput = form.elements.namedItem("name");
+        nameInput.value = service;
+        form.scrollIntoView({ behavior: "smooth", block: "start" });
+        nameInput.focus({ preventScroll: true });
+      });
+      item.append(name, registerButton);
+      requiredList.append(item);
+    });
+  }
+
   async function loadBackendAccounts() {
     try {
-      const response = await fetch("/api/cuentas", { cache: "no-store" });
+      const response = await accountsApiFetch("/api/cuentas", { cache: "no-store" });
       if (!response.ok) throw new Error("No se pudo cargar el backend.");
       const records = await response.json();
       if (!Array.isArray(records)) throw new Error("Respuesta del backend no válida.");
@@ -388,13 +467,17 @@
           : "";
       });
 
+      serviciosRegistrados = new Set(records.map((record) => record.servicio.trim()));
       const cached = saveAccounts();
       renderAccounts();
+      renderRequiredServices();
       notify(
         cached ? "Cuentas cargadas desde MongoDB." : "Cuentas cargadas; no se pudo actualizar la caché local.",
         !cached,
       );
     } catch (error) {
+      requiredSummary.textContent = "No se pudieron verificar las cuentas obligatorias.";
+      requiredList.replaceChildren();
       notify("No se pudieron cargar las cuentas desde MongoDB. Se muestra la caché local.", true);
       console.error("Error al cargar las cuentas desde el backend.");
     }
@@ -483,5 +566,12 @@
 
   loadAccounts();
   renderAccounts();
-  loadBackendAccounts();
+  if (localStorage.getItem("token")) {
+    accountsLoginNotice.hidden = true;
+    loadBackendAccounts();
+  } else {
+    accountsLoginNotice.hidden = false;
+    requiredSummary.textContent = "Inicia sesión para verificar las cuentas obligatorias.";
+    requiredList.replaceChildren();
+  }
 })();

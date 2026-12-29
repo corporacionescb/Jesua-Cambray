@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Panel de administración — Corporaciones CB</title>
     <link rel="stylesheet" href="../assets/css/style.css">
+    <script src="../assets/js/admin-auth.js" defer></script>
   </head>
   <body>
     <header class="site-header">
@@ -14,6 +15,8 @@
       <section class="welcome">
         <h2>Administración</h2>
         <p>Gestiona los accesos y servicios del proyecto.</p>
+        <p>Sesión: <span id="admin-session-email"></span></p>
+        <button class="accounts-button" id="admin-logout" type="button">Cerrar sesión</button>
       </section>
       <nav class="business-grid" aria-label="Herramientas de administración">
         <a class="business-card" href="./cuentas.html">
