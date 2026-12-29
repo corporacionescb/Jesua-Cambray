@@ -1,54 +1,181 @@
 <!doctype html>
-<html lang="es">
+<html class="hub-document" lang="es">
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Corporaciones CB</title>
-    <link rel="stylesheet" href="assets/css/style.css">
+    <meta name="theme-color" content="#f4f7fb">
+    <meta name="description" content="Explora los espacios de entretenimiento, negocios y streaming de Corporaciones CB.">
+    <title>Corporaciones CB — HUB</title>
+    <link rel="stylesheet" href="assets/css/hub.css">
+    <script src="assets/js/hub.js" defer></script>
   </head>
-  <body>
-    <header class="site-header">
-      <div class="header-content">
-        <h1>Corporaciones CB</h1>
-      </div>
-    </header>
+  <body class="hub-page">
+    <div class="hub-ambient" aria-hidden="true"></div>
+    <svg class="hub-pcb-layer" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+      <defs>
+        <pattern id="hub-pcb-pattern" width="420" height="300" patternUnits="userSpaceOnUse">
+          <g class="pcb-traces" fill="none" stroke="#0ea5e9" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5">
+            <path class="pcb-trace" pathLength="1" d="M-20 45H72Q90 45 90 63V104Q90 122 108 122H182"/>
+            <path class="pcb-trace" pathLength="1" d="M30 240H116Q134 240 134 222V184Q134 166 152 166H214"/>
+            <path class="pcb-trace" pathLength="1" d="M218-18V44Q218 62 236 62H320Q338 62 338 80V136"/>
+            <path class="pcb-trace" pathLength="1" d="M450 216H358Q340 216 340 234V268Q340 286 322 286H255"/>
+            <path class="pcb-trace" pathLength="1" d="M-18 155H28Q46 155 46 137V112"/>
+            <path class="pcb-trace" pathLength="1" d="M178 318V272Q178 254 196 254H236"/>
+          </g>
+          <g class="pcb-pulses" fill="none" stroke="#2563eb" stroke-linecap="round" stroke-width="2.6">
+            <path class="pcb-pulse pcb-pulse-a" pathLength="1" d="M-20 45H72Q90 45 90 63V104Q90 122 108 122H182"/>
+            <path class="pcb-pulse pcb-pulse-b" pathLength="1" d="M30 240H116Q134 240 134 222V184Q134 166 152 166H214"/>
+            <path class="pcb-pulse pcb-pulse-c" pathLength="1" d="M218-18V44Q218 62 236 62H320Q338 62 338 80V136"/>
+            <path class="pcb-pulse pcb-pulse-d" pathLength="1" d="M450 216H358Q340 216 340 234V268Q340 286 322 286H255"/>
+          </g>
+          <g class="pcb-nodes">
+            <circle class="pcb-node" cx="90" cy="104" r="4"/>
+            <circle class="pcb-node" cx="134" cy="184" r="4"/>
+            <circle class="pcb-node" cx="236" cy="62" r="4"/>
+            <circle class="pcb-node" cx="340" cy="234" r="4"/>
+            <circle class="pcb-pad" cx="182" cy="122" r="5"/>
+            <circle class="pcb-pad" cx="214" cy="166" r="5"/>
+          </g>
+        </pattern>
+      </defs>
+      <rect width="100%" height="100%" fill="url(#hub-pcb-pattern)"/>
+    </svg>
+    <div class="hub-cursor-light" aria-hidden="true"></div>
 
-    <main class="main-content">
-      <section class="welcome">
-        <h2>Bienvenido a Corporaciones CB</h2>
-        <p>Explora nuestros negocios y servicios.</p>
+    <main class="hub-stage">
+      <section class="hub-center" aria-labelledby="hub-title">
+        <p class="hub-center-kicker"><span></span> TU ESPACIO DIGITAL</p>
+        <div class="hub-logo">
+          <span class="hub-logo-mark" aria-hidden="true">
+            <svg viewBox="0 0 64 64">
+              <defs>
+                <linearGradient id="hub-logo-gradient" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0" stop-color="#75f4ff"/>
+                  <stop offset="1" stop-color="#9b7bff"/>
+                </linearGradient>
+              </defs>
+              <rect x="3" y="3" width="58" height="58" rx="18" fill="#101a2b" stroke="url(#hub-logo-gradient)" stroke-width="2"/>
+              <path d="M37 19a15 15 0 1 0 0 26" fill="none" stroke="url(#hub-logo-gradient)" stroke-linecap="round" stroke-width="5"/>
+              <path d="M35 32h14m-7-7 7 7-7 7" fill="none" stroke="#f8fbff" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"/>
+            </svg>
+          </span>
+          <h1 class="hub-logo-name" id="hub-title">Corporaciones CB</h1>
+        </div>
+        <p class="hub-logo-tagline">Entretenimiento <span>·</span> Negocios <span>·</span> Streaming</p>
       </section>
 
-      <nav class="business-grid" aria-label="Nuestros negocios y servicios">
-        <a class="business-card" href="streaming/index.html">
-          <h3>Streaming</h3>
-          <p>Visita nuestro espacio de entretenimiento en línea.</p>
+      <nav class="hub-grid hub-orbit" aria-label="Negocios y servicios de Corporaciones CB">
+        <a class="hub-card hub-card-streaming" href="streaming/index.html">
+          <span class="hub-card-top">
+            <span class="hub-card-icon" aria-hidden="true">
+              <svg viewBox="0 0 48 48" fill="none">
+                <rect x="5" y="11" width="26" height="26" rx="7" stroke="currentColor" stroke-width="2.5"/>
+                <path d="m31 20 11-6v20l-11-6" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"/>
+                <path d="m16 18 9 6-9 6V18Z" fill="currentColor"/>
+              </svg>
+            </span>
+            <span class="hub-card-tag hub-tag-live"><span></span> EN VIVO</span>
+          </span>
+          <span class="hub-card-copy">
+            <span class="hub-card-kicker">CANAL PROPIO</span>
+            <span class="hub-card-title">Streaming</span>
+            <span class="hub-card-description">Transmisiones, comunidad y entretenimiento en directo.</span>
+          </span>
+          <span class="hub-card-link">Explorar canal <span aria-hidden="true">↗</span></span>
         </a>
-        <a class="business-card" href="comida/index.html">
-          <h3>Comida</h3>
-          <p>Conoce nuestra oferta de comida.</p>
+
+        <a class="hub-card hub-card-food" href="comida/index.html">
+          <span class="hub-card-top">
+            <span class="hub-card-icon" aria-hidden="true">
+              <svg viewBox="0 0 48 48" fill="none">
+                <path d="M13 5v12m7-12v12m-7-6h7m-3.5 6v26M34 5v37m0-37c5 5 7 11 7 17h-7" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"/>
+              </svg>
+            </span>
+            <span class="hub-card-tag">PRÓXIMAMENTE</span>
+          </span>
+          <span class="hub-card-copy">
+            <span class="hub-card-kicker">SABOR Y EXPERIENCIAS</span>
+            <span class="hub-card-title">Comida</span>
+            <span class="hub-card-description">Un espacio para descubrir sabores y propuestas.</span>
+          </span>
+          <span class="hub-card-link">Descubrir <span aria-hidden="true">↗</span></span>
         </a>
-        <a class="business-card" href="joyeria/index.html">
-          <h3>Joyería</h3>
-          <p>Explora nuestra selección de joyería.</p>
+
+        <a class="hub-card hub-card-jewelry" href="joyeria/index.html">
+          <span class="hub-card-top">
+            <span class="hub-card-icon" aria-hidden="true">
+              <svg viewBox="0 0 48 48" fill="none">
+                <path d="m10 11 7-6h14l7 6 6 8-20 24L4 19l6-8Z" stroke="currentColor" stroke-linejoin="round" stroke-width="2.5"/>
+                <path d="m10 11 14 32 14-32M4 19h40M17 5l-3 14m17-14 3 14m-19 0 9 24 9-24" stroke="currentColor" stroke-linejoin="round" stroke-width="2"/>
+              </svg>
+            </span>
+            <span class="hub-card-tag">COLECCIÓN</span>
+          </span>
+          <span class="hub-card-copy">
+            <span class="hub-card-kicker">DETALLES QUE BRILLAN</span>
+            <span class="hub-card-title">Joyería</span>
+            <span class="hub-card-description">Piezas y detalles para acompañar cada momento.</span>
+          </span>
+          <span class="hub-card-link">Ver colección <span aria-hidden="true">↗</span></span>
         </a>
-        <a class="business-card" href="renta/index.html">
-          <h3>Renta</h3>
-          <p>Conoce nuestras opciones de renta.</p>
+
+        <a class="hub-card hub-card-rental" href="renta/index.html">
+          <span class="hub-card-top">
+            <span class="hub-card-icon" aria-hidden="true">
+              <svg viewBox="0 0 48 48" fill="none">
+                <path d="m5 21 19-16 19 16v21H5V21Z" stroke="currentColor" stroke-linejoin="round" stroke-width="2.5"/>
+                <path d="M18 42V27h12v15M11 20h26" stroke="currentColor" stroke-linejoin="round" stroke-width="2.5"/>
+                <circle cx="35" cy="12" r="5" stroke="currentColor" stroke-width="2.5"/>
+              </svg>
+            </span>
+            <span class="hub-card-tag">ESPACIOS</span>
+          </span>
+          <span class="hub-card-copy">
+            <span class="hub-card-kicker">ENCUENTRA TU LUGAR</span>
+            <span class="hub-card-title">Renta</span>
+            <span class="hub-card-description">Opciones y espacios pensados para tus planes.</span>
+          </span>
+          <span class="hub-card-link">Explorar opciones <span aria-hidden="true">↗</span></span>
         </a>
-        <a class="business-card" href="cuenta/index.html">
-          <h3>Cuenta</h3>
-          <p>Accede a tu cuenta.</p>
+
+        <a class="hub-card hub-card-account" href="cuenta/index.html">
+          <span class="hub-card-top">
+            <span class="hub-card-icon" aria-hidden="true">
+              <svg viewBox="0 0 48 48" fill="none">
+                <circle cx="24" cy="16" r="9" stroke="currentColor" stroke-width="2.5"/>
+                <path d="M7 42c1-9 7-14 17-14s16 5 17 14" stroke="currentColor" stroke-linecap="round" stroke-width="2.5"/>
+                <path d="M34 10h7m-3.5-3.5v7" stroke="currentColor" stroke-linecap="round" stroke-width="2"/>
+              </svg>
+            </span>
+            <span class="hub-card-tag">MI PERFIL</span>
+          </span>
+          <span class="hub-card-copy">
+            <span class="hub-card-kicker">TU ESPACIO PERSONAL</span>
+            <span class="hub-card-title">Cuenta</span>
+            <span class="hub-card-description">Accede a tu espacio y mantén todo a tu alcance.</span>
+          </span>
+          <span class="hub-card-link">Abrir cuenta <span aria-hidden="true">↗</span></span>
         </a>
-        <a class="business-card" href="admin/index.html">
-          <h3>Admin</h3>
-          <p>Abre el panel de administración.</p>
+
+        <a class="hub-card hub-card-admin" href="admin/index.html">
+          <span class="hub-card-top">
+            <span class="hub-card-icon" aria-hidden="true">
+              <svg viewBox="0 0 48 48" fill="none">
+                <path d="m24 4 17 7v12c0 11-7 18-17 22C14 41 7 34 7 23V11l17-7Z" stroke="currentColor" stroke-linejoin="round" stroke-width="2.5"/>
+                <circle cx="24" cy="23" r="7" stroke="currentColor" stroke-width="2.5"/>
+                <path d="M24 12v4m0 14v4m11-11h-4m-14 0h-4m18.8-7.8-2.8 2.8m-9.9 9.9-2.8 2.8m15.5 0-2.8-2.8m-9.9-9.9-2.8-2.8" stroke="currentColor" stroke-linecap="round" stroke-width="2"/>
+              </svg>
+            </span>
+            <span class="hub-card-tag">PANEL</span>
+          </span>
+          <span class="hub-card-copy">
+            <span class="hub-card-kicker">GESTIÓN DEL PROYECTO</span>
+            <span class="hub-card-title">Admin</span>
+            <span class="hub-card-description">Herramientas de administración y acceso a servicios.</span>
+          </span>
+          <span class="hub-card-link">Ir al panel <span aria-hidden="true">↗</span></span>
         </a>
       </nav>
     </main>
-
-    <footer class="site-footer">
-      <p>&copy; Corporaciones CB</p>
-    </footer>
   </body>
 </html>
