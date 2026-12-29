@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#0b1120">
+    <title>Iniciar sesión — Corporaciones CB</title>
+    <link rel="stylesheet" href="../assets/css/style.css">
+    <script src="../assets/js/admin-auth.js" defer></script>
+  </head>
+  <body class="accounts-page">
+    <header class="site-header">
+      <div class="header-content">
+        <h1>Administración — Corporaciones CB</h1>
+      </div>
+    </header>
+
+    <main class="accounts-main">
+      <section class="accounts-form-section" aria-labelledby="admin-login-title">
+        <h2 id="admin-login-title">Iniciar sesión como administrador</h2>
+        <form id="admin-login-form" class="accounts-form">
+          <label class="account-field">
+            Correo electrónico
+            <input name="email" type="email" autocomplete="username" required>
+          </label>
+          <label class="account-field">
+            Contraseña
+            <input name="password" type="password" autocomplete="current-password" required>
+          </label>
+          <button class="accounts-button" type="submit">Iniciar sesión</button>
+        </form>
+        <p id="admin-login-message" class="accounts-message" role="status" aria-live="polite"></p>
+        <a href="../index.html">Volver al HUB</a>
+      </section>
+    </main>
+  </body>
+</html>

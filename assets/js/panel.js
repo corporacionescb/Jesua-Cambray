@@ -10,6 +10,21 @@ const destinationMessage = document.querySelector("#destination-message");
 const destinationInputs = document.querySelectorAll(".destination-list input[type='checkbox']");
 const destinationsStorageKey = "corporaciones-cb-destinos-streaming";
 const authTokenStorageKey = "token";
+const adminLoginNotice = document.querySelector("#admin-login-notice");
+
+let sessionUser;
+try {
+  sessionUser = JSON.parse(localStorage.getItem("user") || "null");
+} catch {
+  sessionUser = null;
+}
+const isAdmin = Boolean(
+  localStorage.getItem(authTokenStorageKey) &&
+  sessionUser &&
+  sessionUser.role === "admin",
+);
+adminLoginNotice.hidden = isAdmin;
+if (!isAdmin) saveKeyButton.disabled = true;
 
 async function updateStreamStatus() {
   try {

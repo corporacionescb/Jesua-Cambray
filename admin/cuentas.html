@@ -18,6 +18,10 @@
 
     <main class="accounts-main">
       <p class="accounts-warning" role="note">⚠️ Página solo para localhost. Las keys se guardan en el backend (MongoDB), nunca en el HTML.</p>
+      <p id="accounts-login-notice" class="accounts-warning" role="status" aria-live="polite" hidden>
+        Inicia sesión como admin para consultar y guardar cuentas.
+        <a href="./login.html">Iniciar sesión</a>
+      </p>
 
       <div class="accounts-toolbar">
         <label class="accounts-search" for="account-search">
@@ -32,6 +36,11 @@
       </div>
 
       <p id="accounts-message" class="accounts-message" role="status" aria-live="polite"></p>
+      <section aria-labelledby="required-services-title">
+        <h2 id="required-services-title">Faltan por registrar</h2>
+        <p id="required-services-summary" role="status" aria-live="polite">Verificando cuentas...</p>
+        <ul id="required-services-list"></ul>
+      </section>
       <div id="account-groups" class="account-groups"></div>
       <p id="accounts-empty" class="accounts-empty" hidden>No hay cuentas que coincidan con la búsqueda.</p>
 

@@ -100,9 +100,18 @@ router.get('/', (req, res) => {
 
 router.post('/', async (req, res) => {
   try {
-    const { user, pass, host, db } = req.body;
-    if (!user || !pass || !host || !db) {
-      return res.status(400).json({ message: 'Todos los campos son obligatorios' });
+    const { user, pass, host, db } = req.body || {};
+    if (typeof user !== 'string' || !user.trim() ||
+        typeof pass !== 'string' || !pass.trim()) {
+      return res.status(400).json({ message: 'Usuario y contraseña son obligatorios' });
+    }
+    if (typeof host !== 'string' || host.length > 253 ||
+        !/^[a-zA-Z0-9.\-]+$/.test(host)) {
+      return res.status(400).json({ message: 'Host inválido' });
+    }
+    if (typeof db !== 'string' || db.length > 64 ||
+        !/^[a-zA-Z0-9_\-]+$/.test(db)) {
+      return res.status(400).json({ message: 'Base de datos inválida' });
     }
     const encodedPass = encodeURIComponent(pass);
     const encodedUser = encodeURIComponent(user);
@@ -114,10 +123,10 @@ router.post('/', async (req, res) => {
     setupCompleted = true;
     res.json({ message: 'Conexión exitosa. .env actualizado. Reinicia el servidor (Ctrl+C y node backend/server.js) para aplicar los cambios.' });
   } catch (err) {
-    let hint = err.message;
-    if (hint.includes('bad auth')) hint += ' → Verifica usuario y contraseña en Atlas → Database Access.';
-    else if (hint.includes('ETIMEOUT') || hint.includes('Server selection')) hint += ' → Tu IP no está autorizada en Atlas → Network Access.';
-    res.status(400).json({ message: hint });
+    console.error('Error al configurar MongoDB:', err.name);
+    res.status(500).json({
+      message: 'No se pudo conectar a MongoDB. Revisa los datos e intenta de nuevo.',
+    });
   }
 });
 

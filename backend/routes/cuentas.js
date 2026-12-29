@@ -1,12 +1,12 @@
 const express = require('express');
 const Cuenta = require('../models/Cuenta');
 const localhostOnly = require('../middleware/localhostOnly');
-const { requireAuth } = require('../middleware/auth');
+const { requireAdmin } = require('../middleware/auth');
 
 const router = express.Router();
 const ESTADOS = new Set(['configured', 'pending', 'review']);
 
-router.use(localhostOnly, requireAuth);
+router.use(localhostOnly, requireAdmin);
 
 router.get('/', async (req, res) => {
   try {

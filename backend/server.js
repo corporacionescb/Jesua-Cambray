@@ -1,5 +1,11 @@
 ﻿require('dotenv').config();
 
+const dns = require('dns');
+if (process.env.DNS_SERVERS) {
+  dns.setServers(process.env.DNS_SERVERS.split(',').map(s => s.trim()));
+  console.log('[dns] usando servidores configurados');
+}
+
 const cors = require('cors');
 const express = require('express');
 const mongoose = require('mongoose');
@@ -12,7 +18,23 @@ const localhostOnly = require('./middleware/localhostOnly');
 
 const app = express();
 
-app.use(cors());
+const defaultCorsOrigins = ['http://localhost:3000', 'http://127.0.0.1:3000'];
+const configuredCorsOrigins = (process.env.CORS_ORIGINS || '')
+  .split(',')
+  .map(origin => origin.trim())
+  .filter(Boolean);
+const allowedCorsOrigins = configuredCorsOrigins.length
+  ? configuredCorsOrigins
+  : defaultCorsOrigins;
+
+app.use(cors({
+  origin: (origin, callback) => {
+    if (!origin) return callback(null, false);
+    if (allowedCorsOrigins.includes(origin)) return callback(null, true);
+    return callback(new Error('Origen no permitido'));
+  },
+  credentials: false,
+}));
 app.use(express.json());
 
 app.get('/api/health', (req, res) => {
@@ -42,22 +64,59 @@ app.use((req, res, next) => {
   }
   return next();
 });
-app.use(express.static(path.join(__dirname, '..')));
+const publicRoot = path.join(__dirname, '..');
+app.use('/assets', express.static(path.join(publicRoot, 'assets')));
+app.use('/admin', express.static(path.join(publicRoot, 'admin')));
+app.use('/streaming', express.static(path.join(publicRoot, 'streaming')));
+app.use('/comida', express.static(path.join(publicRoot, 'comida')));
+app.use('/joyeria', express.static(path.join(publicRoot, 'joyeria')));
+app.use('/renta', express.static(path.join(publicRoot, 'renta')));
+app.use('/cuenta', express.static(path.join(publicRoot, 'cuenta')));
+app.get('/', (req, res) => res.sendFile(path.join(publicRoot, 'index.html')));
+app.get('/index.html', (req, res) => res.sendFile(path.join(publicRoot, 'index.html')));
 
 const port = process.env.PORT || 3000;
 
-mongoose
-  .connect(process.env.MONGO_URI)
-  .then(() => {
+function connectionErrorCode(error) {
+  return error.code || (error.cause && error.cause.code) || error.name;
+}
+
+async function connectToMongo() {
+  try {
+    await mongoose.connect(process.env.MONGO_URI, { serverSelectionTimeoutMS: 8000 });
     console.log('MongoDB Atlas conectado correctamente');
-    app.listen(port, () => {
-      console.log(`Servidor escuchando en el puerto ${port}`);
-    });
-  })
-  .catch((err) => {
-    console.error('Error de conexión a MongoDB:', err.message);
+    return true;
+  } catch (primaryError) {
+    console.error('Error de conexión principal a MongoDB:', connectionErrorCode(primaryError));
+
+    const fallbackUri = (process.env.MONGO_URI_FALLBACK || '').trim();
+    if (!fallbackUri) return false;
+    if (!fallbackUri.startsWith('mongodb://')) {
+      console.error('MONGO_URI_FALLBACK debe comenzar con mongodb://; no se intentó.');
+      return false;
+    }
+
+    console.log('Intentando conexión con MONGO_URI_FALLBACK.');
+    try {
+      await mongoose.connect(fallbackUri, { serverSelectionTimeoutMS: 8000 });
+      console.log('MongoDB conectado usando MONGO_URI_FALLBACK.');
+      return true;
+    } catch (fallbackError) {
+      console.error(
+        'Error de conexión con MONGO_URI_FALLBACK:',
+        connectionErrorCode(fallbackError),
+      );
+      return false;
+    }
+  }
+}
+
+connectToMongo().then((connected) => {
+  if (!connected) {
     console.log('👉 Abre http://localhost:3000/setup para configurar la conexión.');
-    app.listen(port, () => {
-      console.log(`Servidor escuchando en el puerto ${port} (modo configuración)`);
-    });
+  }
+  app.listen(port, () => {
+    const mode = connected ? '' : ' (modo configuración)';
+    console.log(`Servidor escuchando en el puerto ${port}${mode}`);
   });
+});
